@@ -1,0 +1,27 @@
+stages:
+  - review
+
+ai_review:
+  tags:
+    - aiharness
+  stage: review
+  image: php:8.2
+
+  variables:
+    # GitLab provides this automatically
+    GIT_DEPTH: 0
+
+ # before_script:
+   # - apt-get update && apt-get install -y git unzip curl
+   # - curl -sS https://getcomposer.org/installer | php
+  #  - mv composer.phar /usr/local/bin/composer
+
+  script:
+    - echo "Running Laravel AI Review..."
+    - php -v
+    - php ai-review.php
+    - echo "Script finished"
+
+  rules:
+    # Equivalent of pull_request triggers
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
